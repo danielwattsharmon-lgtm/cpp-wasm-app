@@ -1,15 +1,15 @@
 {
-  "name": "Ubuntu XFCE Desktop (Mint-Style)",
+  "name": "Minimal Selkies Desktop",
   "runArgs": [
     "--privileged",
     "--device=/dev/fuse"
   ],
   "postCreateCommand": "mkdir -p ~/.desktop-data && sudo chown -R $(whoami):$(whoami) ~/.desktop-data",
-  "postStartCommand": "docker start xfce-desktop 2>/dev/null || docker run -d --restart always --name xfce-desktop --privileged --device=/dev/fuse --shm-size=1gb -p 6080:3000 -e CUSTOM_PORT=3000 -v /home/vscode/.desktop-data:/config -v /home/vscode:/config/Desktop/workspace lscr.io/linuxserver/webtop:ubuntu-xfce",
+  "postStartCommand": "docker start minimal-desktop 2>/dev/null || (docker run -d --restart always --name minimal-desktop --privileged --device=/dev/fuse --shm-size=1gb -p 6080:3000 -e CUSTOM_PORT=3000 -e PUID=$(id -u) -e PGID=$(id -g) -e PIXELFLUX_WAYLAND=true -e SELKIES_DESKTOP=true -e XDG_DATA_DIRS=\"/var/lib/flatpak/exports/share:/config/.local/share/flatpak/exports/share:/usr/local/share:/usr/share\" -v /home/vscode/.desktop-data:/config -v /home/vscode:/config/Desktop/workspace lscr.io/linuxserver/webtop:ubuntu-openbox && docker exec minimal-desktop bash -c 'apt-get update && apt-get install -y libfuse2 gdebi flatpak curl && flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo')",
   "forwardPorts": [6080],
   "portsAttributes": {
     "6080": {
-      "label": "XFCE Desktop Stream",
+      "label": "Minimal Desktop Stream",
       "visibility": "public"
     }
   }
